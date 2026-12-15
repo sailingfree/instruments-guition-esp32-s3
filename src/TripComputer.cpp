@@ -37,12 +37,12 @@ TripComputer::TripComputer() { state = ST_STOPPED; }
 // At startup read any existing values and use them
 // Must be called after prefs have been initialised
 void TripComputer::init() {
-    distance = std::stol(GwGetVal(TRIP_DISTANCE));
-    startTime = std::stol(GwGetVal(TRIP_TIME));
-    maxSpeed = std::stol(GwGetVal(TRIP_MAXSP));
-    maxWind = std::stol(GwGetVal(TRIP_MAXWIND));
-    avgSpeed = std::stol(GwGetVal(TRIP_AVGSP));
-    avgWind = std::stol(GwGetVal(TRIP_AVGWIND));
+    distance = std::stol(GwGetVal(TRIP_DISTANCE, "0"));
+    startTime = std::stol(GwGetVal(TRIP_TIME, "0"));
+    maxSpeed = std::stol(GwGetVal(TRIP_MAXSP, "0"));
+    maxWind = std::stol(GwGetVal(TRIP_MAXWIND, "0"));
+    avgSpeed = std::stol(GwGetVal(TRIP_AVGSP, "0"));
+    avgWind = std::stol(GwGetVal(TRIP_AVGWIND, "0"));
 }
 
 const char *TripComputer::getState() {
