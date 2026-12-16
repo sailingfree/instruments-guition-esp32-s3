@@ -116,8 +116,8 @@ bool connectWifi() {
             if (WiFi.status() == WL_CONNECTED) {
                 WifiMode = "Client";
                 WifiSSID = wifiCreds[i].ssid;
-                WifiIP = WiFi.localIP();
-                WifiRSSI = WiFi.RSSI();
+                WifiIP = WiFi.localIP().toString().c_str();
+                WifiRSSI = std::to_string(WiFi.RSSI());
                 Console->printf("Connected to %s\n", wifiCreds[i].ssid.c_str());
                 hadconnection = true;
                 std::string msg("AP: ");

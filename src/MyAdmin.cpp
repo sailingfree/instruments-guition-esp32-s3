@@ -39,6 +39,7 @@ void adminSetup(void) {
     uint8_t chipid[6];
     uint32_t id = 0;
     uint32_t i;
+    char buf[10];
 
     // get the MAC address
     esp_err_t fuse_error = esp_efuse_mac_get_default(chipid);
@@ -51,7 +52,8 @@ void adminSetup(void) {
             macAddress += ":";
         }
         id += (chipid[i] << (7 * i));
-        macAddress += std::string(chipid[i], HEX);
+        snprintf(buf, sizeof(buf) - 1, "%02X", chipid[i]);
+        macAddress += buf;
     }
 
     // Initialise the preferences
